@@ -1,14 +1,14 @@
 public class PrimeChecker {
-private int randomPrime;
-private int count;
-private int numInput;
-private int num1;
-private int num2;
-private int depth;
-private boolean isPrime;
-private boolean isEven;
-private boolean isOdd;
-private String allPrimes;
+private  int randomPrime;
+private  int count;
+private  int numInput;
+private  int num1;
+private  int num2;
+private  int depth;
+private  boolean isPrime;
+private  boolean isEven;
+private  boolean isOdd;
+private  String allPrimes;
 
 // List of Primes checks and prints each prime number from num1 inclusive to num2 inclusive
 // (simply looping by the absolute-value distance of num1 and num2 and checking each number 
@@ -23,11 +23,11 @@ this.depth = depth;
 this.allPrimes = allPrimes;
 
 }
-// RandomizerPrime picks a number from 1 to 100 (2, 3, 5, 7, 11, 13, 17, 21, 23...)
+// getRandomizerPrime gets (prints) a number from 1 to 100 (2, 3, 5, 7, 11, 13, 17, 21, 23...)
 // It does this by generating numbers from 1 to 100 until PrimeCheck approves one and returns that, with 50 depth,
 // as 100, the greatest possible answer, has the greatest factor of 50
 
-public void RandomizerPrime() {
+public void getRandomizerPrime() {
 this.randomPrime = randomPrime;
 this.randomPrime = ((int)((Math.random() * 99) + 1));
 
@@ -37,23 +37,39 @@ this.randomPrime = ((int)((Math.random() * 99) + 1));
 System.out.println(this.randomPrime);
 }
 
+public void RandomizerPrime() {
+this.randomPrime = randomPrime;
+
+this.randomPrime = ((int)((Math.random() * 99) + 1));
+
+while (!(PrimeCheck(this.randomPrime, 50))) {
+this.randomPrime = ((int)((Math.random() * 99) + 1));
+}
+
+}
+
+
+
+
 // PrimeCheck repeatedly divides an input by increments of one for as long as its depth demands.
 // Once depth has been exhausted, it checks for any clean dividends
 // besides the input--if so,it is not prime, otherwise it is.
 public boolean PrimeCheck(int numInput, int depth) {
 this.isPrime = isPrime;
 this.isPrime = false;
-this.depth = depth;
+
 this.numInput = numInput;
+this.depth = depth;
+
 for (int i = 2; i <= this.depth; i++) {
-if (this.numInput % i == 0 && this.numInput != i) {
-this.isPrime = false;
+if (numInput % i == 0 && numInput != i) {
+isPrime = false;
 i += this.depth;
 } else {
 this.isPrime = true;
 } 
 }
-return isPrime;
+return this.isPrime;
 }
 }
 // To be efficient, evenchecknix 2 is called within primecheck first, but makes a special exception for 2
