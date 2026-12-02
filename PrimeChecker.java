@@ -23,28 +23,30 @@ this.depth = depth;
 this.allPrimes = allPrimes;
 
 }
-// RandomizerPrime picks a number from 1 to 100 and correspondingly picks the 1st to 100th prime and prints it
-// It does this by generating numbers from 1 to 100 until PrimeCheck approves one and returns that, with 50 depth
+// RandomizerPrime picks a number from 1 to 100 (2, 3, 5, 7, 11, 13, 17, 21, 23...)
+// It does this by generating numbers from 1 to 100 until PrimeCheck approves one and returns that, with 50 depth,
+// as 100, the greatest possible answer, has the greatest factor of 50
+
 public void RandomizerPrime() {
 this.randomPrime = randomPrime;
-this.randomPrime = ((int)((Math.random() * 25) + 1));
+this.randomPrime = ((int)((Math.random() * 99) + 1));
 
-while (!(PrimeCheck(this.randomPrime, 5))) {
-this.randomPrime = ((int)((Math.random() * 25) + 1));
+while (!(PrimeCheck(this.randomPrime, 50))) {
+this.randomPrime = ((int)((Math.random() * 99) + 1));
 }
 System.out.println(this.randomPrime);
 }
-// PrimeCheck repeatedly dividies an input by increments of one for as long as its depth demands
-// once depth has been exhausted, it checks for any clean dividends
-// if there any besides the input anmd 1, it is not prime, otherwise it is
+
+// PrimeCheck repeatedly divides an input by increments of one for as long as its depth demands.
+// Once depth has been exhausted, it checks for any clean dividends
+// besides the input--if so,it is not prime, otherwise it is.
 public boolean PrimeCheck(int numInput, int depth) {
 this.isPrime = isPrime;
 this.isPrime = false;
 this.depth = depth;
 this.numInput = numInput;
-if (!(EvenCheck(this.numInput))) {
-for (int i = 2; i <= this.depth; i++)
-if (this.numInput % i == 0) {
+for (int i = 2; i <= this.depth; i++) {
+if (this.numInput % i == 0 && this.numInput != i) {
 this.isPrime = false;
 i += this.depth;
 } else {
@@ -53,25 +55,7 @@ this.isPrime = true;
 }
 return isPrime;
 }
-
-// To be efficient, evencheck is called within primecheck first
-public boolean EvenCheck(int numInput) {
-this.numInput = numInput;
-this.isEven = isEven;
-this.isOdd = isOdd;
-if (numInput % 2 == 0) {
-this.isEven = true;
 }
-return isEven;
+// To be efficient, evenchecknix 2 is called within primecheck first, but makes a special exception for 2
 
 
-
-
-}
-// oddcheck takes any not even, not prime values generated to be odd (if you were to call prime check, 
-// it could still tell you if a number is odd or even
-public void OddCheck(int numInput) {
-this.numInput = numInput;
-
-}
-}
