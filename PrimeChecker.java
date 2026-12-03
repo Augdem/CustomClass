@@ -1,9 +1,10 @@
 public class PrimeChecker {
-private  int randomPrime;
+public int randomPrime;
 private  int count;
-private  int numInput;
-private  int num1;
-private  int num2;
+private  int numInput1;
+private int numInput2;
+public   int num1;
+public   int num2;
 private  int depth;
 private  boolean isPrime;
 private  boolean isEven;
@@ -27,25 +28,28 @@ this.allPrimes = allPrimes;
 // It does this by generating numbers from 1 to 100 until PrimeCheck approves one and returns that, with 50 depth,
 // as 100, the greatest possible answer, has the greatest factor of 50
 
-public void getRandomizerPrime() {
+public int getRandomizerPrime() {
 this.randomPrime = randomPrime;
+this.depth = depth;
 this.randomPrime = ((int)((Math.random() * 99) + 1));
 
 while (!(PrimeCheck(this.randomPrime, 50))) {
 this.randomPrime = ((int)((Math.random() * 99) + 1));
 }
-System.out.println(this.randomPrime);
+return this.randomPrime;
 }
 
-public void RandomizerPrime() {
+public int getRandomizerPrime(int numInput1, int depth, int numInput2) {
 this.randomPrime = randomPrime;
+this.depth = depth;
+this.numInput1 = numInput1;
+this.numInput2 = numInput2;
 
-this.randomPrime = ((int)((Math.random() * 99) + 1));
-
-while (!(PrimeCheck(this.randomPrime, 50))) {
-this.randomPrime = ((int)((Math.random() * 99) + 1));
+this.randomPrime = ((int)((Math.random() * this.numInput1) + 1));
+while (!(PrimeCheck(this.randomPrime, this.depth)) && this.randomPrime < this.numInput2) {
+this.randomPrime = ((int)((Math.random() * this.numInput1) + 1));
 }
-
+return this.randomPrime;
 }
 
 
@@ -54,16 +58,16 @@ this.randomPrime = ((int)((Math.random() * 99) + 1));
 // PrimeCheck repeatedly divides an input by increments of one for as long as its depth demands.
 // Once depth has been exhausted, it checks for any clean dividends
 // besides the input--if so,it is not prime, otherwise it is.
-public boolean PrimeCheck(int numInput, int depth) {
+public boolean PrimeCheck(int numInput1, int depth) {
 this.isPrime = isPrime;
 this.isPrime = false;
 
-this.numInput = numInput;
+this.numInput1 = numInput1;
 this.depth = depth;
 
 for (int i = 2; i <= this.depth; i++) {
-if (numInput % i == 0 && numInput != i) {
-isPrime = false;
+if (this.numInput1 % i == 0 && this.numInput1 != i) {
+this.isPrime = false;
 i += this.depth;
 } else {
 this.isPrime = true;
