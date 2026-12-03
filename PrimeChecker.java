@@ -46,7 +46,7 @@ this.numInput1 = numInput1;
 this.numInput2 = numInput2;
 
 this.randomPrime = ((int)((Math.random() * this.numInput1) + 1));
-while (!(PrimeCheck(this.randomPrime, this.depth)) && this.randomPrime < this.numInput2) {
+while (!(PrimeCheck(this.randomPrime, this.depth)) || this.randomPrime < this.numInput2) {
 this.randomPrime = ((int)((Math.random() * this.numInput1) + 1));
 }
 return this.randomPrime;
