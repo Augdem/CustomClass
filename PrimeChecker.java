@@ -1,8 +1,7 @@
 public class PrimeChecker {
 public int randomPrime;
 private  int count;
-private  int numInput1;
-private int numInput2;
+private  int numInput;
 public   int num1;
 public   int num2;
 private  int depth;
@@ -39,15 +38,15 @@ this.randomPrime = ((int)((Math.random() * 99) + 1));
 return this.randomPrime;
 }
 
-public int getRandomizerPrime(int numInput1, int depth, int numInput2) {
+public int getRandomizerPrime(int numInput, int depth, int num1) {
 this.randomPrime = randomPrime;
 this.depth = depth;
-this.numInput1 = numInput1;
-this.numInput2 = numInput2;
+this.numInput = numInput;
+this.num1 = num1;
 
-this.randomPrime = ((int)((Math.random() * this.numInput1) + 1));
-while (!(PrimeCheck(this.randomPrime, this.depth)) || this.randomPrime < this.numInput2) {
-this.randomPrime = ((int)((Math.random() * this.numInput1) + 1));
+this.randomPrime = ((int)((Math.random() * this.numInput) + 1));
+while (!(PrimeCheck(this.randomPrime, this.depth)) || this.randomPrime < this.num1) {
+this.randomPrime += 3;
 }
 return this.randomPrime;
 }
@@ -58,15 +57,15 @@ return this.randomPrime;
 // PrimeCheck repeatedly divides an input by increments of one for as long as its depth demands.
 // Once depth has been exhausted, it checks for any clean dividends
 // besides the input--if so,it is not prime, otherwise it is.
-public boolean PrimeCheck(int numInput1, int depth) {
+public boolean PrimeCheck(int numInput, int depth) {
 this.isPrime = isPrime;
 this.isPrime = false;
 
-this.numInput1 = numInput1;
+this.numInput = numInput;
 this.depth = depth;
 
 for (int i = 2; i <= this.depth; i++) {
-if (this.numInput1 % i == 0 && this.numInput1 != i) {
+if (this.numInput % i == 0 && this.numInput != i) {
 this.isPrime = false;
 i += this.depth;
 } else {
