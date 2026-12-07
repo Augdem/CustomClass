@@ -5,6 +5,7 @@ private  int numInput;
 public   int num1;
 public   int num2;
 private  int depth;
+private int min;
 private  boolean isPrime;
 private  boolean isEven;
 private  boolean isOdd;
@@ -30,23 +31,24 @@ this.allPrimes = allPrimes;
 public int getRandomizerPrime() {
 this.randomPrime = randomPrime;
 this.depth = depth;
-this.randomPrime = ((int)((Math.random() * 99) + 1));
+this.randomPrime = (int) (Math.random() * 99) + 1;
 
 while (!(PrimeCheck(this.randomPrime, 50))) {
-this.randomPrime = ((int)((Math.random() * 99) + 1));
+this.randomPrime = (int) (Math.random() * 99) + 1;
 }
 return this.randomPrime;
 }
 
-public int getRandomizerPrime(int numInput, int depth, int num1) {
+public int getRandomizerPrime(int numInput, int depth, int min) {
 this.randomPrime = randomPrime;
 this.depth = depth;
 this.numInput = numInput;
-this.num1 = num1;
+this.min = min;
 
-this.randomPrime = ((int)((Math.random() * this.numInput) + 1));
-while (!(PrimeCheck(this.randomPrime, this.depth)) || this.randomPrime < this.num1) {
-this.randomPrime += 3;
+this.randomPrime = (int) (Math.random() * this.numInput) + this.min;
+while (!(PrimeCheck(this.randomPrime, this.depth))) {
+this.randomPrime = (int) (Math.random() * this.numInput) + this.min;
+this.min++;
 }
 return this.randomPrime;
 }
