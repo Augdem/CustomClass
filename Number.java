@@ -9,6 +9,10 @@ public Number(String name) {
 this.name = name;
 }
 
+public void rename(String newName) {
+this.name = newName;
+}
+
 public String getName() {
 return name;
 }
