@@ -35,12 +35,13 @@ this.isEven = false;
 this.N = N;
 }
 
-public double round(double value) { 
-roundValue = (double) ((intValue(value * 100))) / 100;
+public double round(double value) {
+roundValue = intValue((value + 5e-4) * 1e3);
+roundValue = (double) (roundValue / 1e3);
 return roundValue;
 }
 
-public double intValue(double value) { 
+public int intValue(double value) { 
 intValue = (int) value;
 return intValue;
 }
@@ -59,13 +60,39 @@ isPrime = true;
 }
 }
 
+public void checkEven() {
+isEven = false;
+if (value % 2.0 == 0) {
+isEven = true;
+}
+
+}
+
+public void checkOdd() {
+isOdd = false;
+if (value % 2.0 != 0) {
+isOdd= true;
+}
+
+}
+
+
+
 public void rename(String newName) {
 name = newName;
 }
 
 public String toString () {
+value = round(value);
+if (value == intValue(value)) 
+{
 
-return "First name: " + name + " | Value: " + round(value) + " | " + N + " | Prime: " + isPrime 
+intValue = intValue(value);
+return "First name: " + name + " | Value: " + intValue + " | " + N + " | Prime: " + isPrime 
++ " | Odd: " + isOdd + " | Even: " + isEven;
+
+} else
+return "First name: " + name + " | Value: " + value + " | " + N + " | Prime: " + isPrime 
 + " | Odd: " + isOdd + " | Even: " + isEven;
 }
 }
