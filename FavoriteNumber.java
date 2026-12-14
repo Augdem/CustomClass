@@ -9,7 +9,7 @@ private boolean isEven;
 private Number N;
 
 public FavoriteNumber() {
-this.name = "Undefined";
+this.name = "Nameless";
 this.value = 0;
 this.isPrime = false;
 this.isOdd = false;

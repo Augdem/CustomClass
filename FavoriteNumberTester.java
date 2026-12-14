@@ -9,8 +9,11 @@ FN1.checkPrime();
 FavoriteNumber FN2 = new FavoriteNumber();
 
 FavoriteNumber FN3 = new FavoriteNumber("Mark", 14, true, true, false, N13); 
-FavoriteNumber FN4 = new FavoriteNumber("Oily", Math.PI,  I1);
+FavoriteNumber FN4 = new FavoriteNumber("Oily", Math.E,  I1);
 FN1.checkOdd();
+I1.rename("e");
+FN4.rename("Euler");
+
 FN4.checkPrime();
 FN3.checkPrime();
 N13.rename("Fourteen");
